@@ -1,0 +1,7 @@
+series,1,24,168,720
+national,linear (0.5%),xgboost (1.82%),linear (2.6%),linear (3.08%)
+northern,linear (1.11%),ridge (3.75%),xgboost (5.95%),lasso (8.25%)
+western,linear (0.53%),xgboost (1.94%),naive_weekly_drift (4.04%),linear (6.94%)
+eastern,ridge (0.91%),lstm (2.1%),gru (2.87%),lstm (3.42%)
+southern,linear (0.86%),lightgbm (2.37%),xgboost (4.09%),xgboost (4.98%)
+north_eastern,linear (1.49%),lasso (3.85%),naive_weekly_drift (5.62%),xgboost (8.2%)

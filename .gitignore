@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw and derived data are reproducible from scripts/
+data/raw/
+data/interim/
+data/processed/
+models/
+
+# The venv lives outside the tree: see README, Windows MAX_PATH
+.venv/
+.env
