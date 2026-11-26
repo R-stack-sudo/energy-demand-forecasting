@@ -242,6 +242,10 @@ the bias direction is stated where the numbers appear.
 
 ## Phase 4/5 — results
 
+### What "ten models" means here
+
+The common-fold comparison covers ten forecasters: seven fitted models (linear, ridge, lasso, LightGBM, XGBoost, GRU, LSTM) and three naive baselines (`naive_24h`, `naive_weekly`, `naive_weekly_drift`). The classical models (SARIMA, harmonic regression with ARIMA errors, Prophet) are scored separately under a fixed-origin protocol, so they are not part of the ten. "Scored cells" are the model × series × fold × horizon combinations actually run.
+
 ### No branch wins everywhere
 
 Mean MAPE (%) on fold6 + fold9, the folds every model ran, so all models face
