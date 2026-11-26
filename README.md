@@ -244,7 +244,17 @@ the bias direction is stated where the numbers appear.
 
 ### What "ten models" means here
 
-The common-fold comparison covers ten forecasters: seven fitted models (linear, ridge, lasso, LightGBM, XGBoost, GRU, LSTM) and three naive baselines (`naive_24h`, `naive_weekly`, `naive_weekly_drift`). The classical models (SARIMA, harmonic regression with ARIMA errors, Prophet) are scored separately under a fixed-origin protocol, so they are not part of the ten. "Scored cells" are the model × series × fold × horizon combinations actually run.
+Counting every fitted model across the three branches gives ten, plus three naive baselines:
+
+| Branch | Models | Where scored |
+|---|---|---|
+| Classical | SARIMA (daily), harmonic regression with ARIMA errors ("Fourier-ARIMA"), Prophet | `phase4_sarima_daily.csv`, `phase4_classical_hourly.csv` (fixed-origin protocol) |
+| Linear | linear, ridge, lasso | `phase5_results_ml.csv` |
+| Gradient boosting | LightGBM, XGBoost | `phase5_results_ml.csv` |
+| Recurrent | GRU, LSTM | `phase4_deep_learning.csv` |
+| Naive baselines (not counted in the ten) | `naive_24h`, `naive_weekly`, `naive_weekly_drift` | `phase5_results_ml.csv` |
+
+The **1,824 scored cells** are the model × series × fold × horizon combinations of the expanding-origin protocol: 1,728 from the linear, boosting and naive models plus 96 from the two recurrent models. The classical models are scored separately and are not part of that count. The "ten models" in the common-fold comparison table below are the seven fitted models of the last three branches plus the three naive baselines.
 
 ### No branch wins everywhere
 
